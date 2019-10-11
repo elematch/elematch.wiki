@@ -73,5 +73,12 @@ constructor (config) {
 You can then change the scene inside of a scene by calling `this.scene.start(sceneKey)`
 
 ```JavaScript
-this.scene.start('Boot')
+this.scene.start('Boot', { myDataString: 'This is the data string' })
+```
+
+Get the passed data in the new scene via the `init` function
+```JavaScript
+init (data) {
+    console.log('got data on init:', data)
+  }
 ```
