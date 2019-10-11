@@ -7,6 +7,14 @@ This wiki is for purposes of learning Phaser and sharing useful infos on how to 
 
 ## How To
 ### On Click Events 
+
+#### Global
+```JavaScript
+this.input.on('pointerdown', (e) => {
+  console.log('clicked', e)
+})
+```
+
 #### Images
 General onClick/pointer down
 ```JavaScript
@@ -22,6 +30,7 @@ Change texture of Image (that means: change the image)
 logo.setTexture('newKey')
 ```
 
+#### Text
 Update text of Text element
 ```JavaScript
 const clickCountText = this.add.text(100, 200, '')
