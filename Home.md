@@ -36,3 +36,42 @@ Update text of Text element
 const clickCountText = this.add.text(100, 200, '')
 text.setText(`Button has been clicked ${clickCount} times.`)
 ```
+
+### Switching Scenes
+
+The `Game` class needs a `scene` array in its config which contains all the existing scenes:
+
+```JavaScript
+export class Game extends Phaser.Game {
+  constructor () {
+    super({
+      ...
+      scene: [
+        StartScene,
+        Boot
+      ]
+    })
+  }
+}
+```
+
+The scenes need a key when calling super
+```JavaScript
+constructor (config) {
+  super('Boot')
+}
+```
+or
+```JavaScript
+constructor (config) {
+  super({     
+    key: 'Boot',
+    ...config
+  })
+}
+```
+You can then change the scene inside of a scene by calling `this.scene.start(sceneKey)`
+
+```JavaScript
+this.scene.start('Boot')
+```
