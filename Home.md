@@ -82,3 +82,18 @@ init (data) {
     console.log('got data on init:', data)
   }
 ```
+
+### Events
+Emit events between scenes:
+
+```JavaScript
+// subscribe
+this.scene.get('ScoreOverlay').events.on('eventName', (data) => {
+  console.log('got data from test event', data)
+})
+```
+
+```JavaScript
+// emit
+this.events.emit('eventName', { time: 1337 })
+```
